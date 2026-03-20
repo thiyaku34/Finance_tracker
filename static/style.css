@@ -1,0 +1,141 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f8f5ff;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(45deg, #7b2ff7, #9f44d3);
+    color: white;
+    padding: 18px;
+    font-size: 20px;
+    text-align: center;
+    font-weight: bold;
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+}
+
+/* Cards */
+.cards {
+    display: flex;
+    justify-content: space-around;
+    margin-top: -30px;
+    padding: 10px;
+}
+
+.card {
+    width: 30%;
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(123,47,247,0.2);
+}
+
+.income { color: #00c853; }
+.expense { color: #ff1744; }
+.balance { color: #6200ea; }
+
+/* Chart */
+.chart-box {
+    width: 90%;
+    margin: 20px auto;
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(123,47,247,0.2);
+}
+
+/* Search */
+.search-box {
+    padding: 10px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+}
+
+/* List */
+.list {
+    padding: 10px;
+}
+
+.item {
+    background: white;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    box-shadow: 0 3px 10px rgba(123,47,247,0.1);
+}
+
+.income-text { color: #00c853; font-weight: bold; }
+.expense-text { color: #ff1744; font-weight: bold; }
+
+.badge {
+    background: #ede7f6;
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #6a1b9a;
+}
+
+/* Floating Button */
+.fab {
+    position: fixed;
+    bottom: 70px;
+    right: 20px;
+    background: linear-gradient(45deg, #7b2ff7, #9f44d3);
+    color: white;
+    font-size: 28px;
+    border-radius: 50%;
+    padding: 15px 20px;
+    text-decoration: none;
+    box-shadow: 0 5px 20px rgba(123,47,247,0.4);
+}
+
+/* Bottom Nav */
+.nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px;
+    box-shadow: 0 -2px 10px rgba(123,47,247,0.1);
+}
+
+.nav a {
+    text-decoration: none;
+    color: #6a1b9a;
+    font-weight: bold;
+}
+
+/* Form */
+form {
+    padding: 20px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(45deg, #7b2ff7, #9f44d3);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Wallet</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="header">💳 Smart Wallet</div>
+
+<div class="cards">
+    <div class="card income">₹ {{ income }}<br>Income</div>
+    <div class="card expense">₹ {{ expense }}<br>Expense</div>
+    <div class="card balance">₹ {{ balance }}<br>Balance</div>
+</div>
+
+<div class="chart-box">
+    <canvas id="financeChart"></canvas>
+</div>
+
+<div class="search-box">
+    <input type="text" id="search" placeholder="Search transactions...">
+</div>
+
+<div class="list" id="list">
+    {% for row in data %}
+    <div class="item">
+        <div>
+            <b>{{ row[3] }}</b><br>
+            <small>{{ row[4] }}</small><br>
+            <span class="badge">{{ row[1] }}</span>
+        </div>
+        <div>
+            <span class="{{ 'income-text' if row[1]=='income' else 'expense-text' }}">
+                ₹ {{ row[2] }}
+            </span><br>
+            <a href="/delete/{{ row[0] }}">❌</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<a href="/add" class="fab">+</a>
+
+<div class="nav">
+    <a href="/">🏠 Home</a>
+    <a href="/add">➕ Add</a>
+</div>
+
+<script>
+const ctx = document.getElementById('financeChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Income', 'Expense'],
+        datasets: [{
+            data: [{{ income_total }}, {{ expense_total }}],
+            borderRadius: 10,
+            backgroundColor: ['#4facfe', '#ff4d6d']
+        }]
+    },
+    options: {
+        plugins: { legend: { display: false } }
+    }
+});
+
+// Search
+document.getElementById("search").addEventListener("keyup", function() {
+    let filter = this.value.toLowerCase();
+    document.querySelectorAll(".item").forEach(item => {
+        item.style.display = item.innerText.toLowerCase().includes(filter) ? "" : "none";
+    });
+});
+</script>
+
+</body>
+</html>
